@@ -1,0 +1,309 @@
+/* --- VARIABLES --- */
+:root {
+    --bg-dark: #121212;           /* Page background */
+    --card-bg: #3d3d3d;           /* Cards, items, address boxes */
+    --panel-bg: #252525;          /* Headers, footer panels */
+    --accent-orange: #d34502;     /* Primary accent color */
+    --text-secondary: #aaa;       /* Subtle text */
+    --content-max-width: 700px;   /* Max width for content container */
+    --footer-max-width: 700px;    /* Max width for footer content */
+}
+
+/* --- BODY --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-dark);
+    color: white;
+    padding-bottom: 160px;         /* space for footer */
+}
+
+/* --- HEADER --- */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid var(--accent-orange);
+    background: var(--panel-bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.back-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 24px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.back-circle:hover {
+    transform: scale(1.1);
+    background: var(--primary-orange);
+    color: white;
+}
+.header h2 {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    margin-right: 40px;
+    font-size: 1.2rem;
+}
+
+/* --- CONTAINER --- */
+.container {
+    padding: 20px;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+/* --- DELIVERY CARD --- */
+.ph-truck{
+    font-size: 50px;
+    color: var(--accent-orange);
+}
+.delivery-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.delivery-icon { width: 50px; }
+.delivery-info h4 { margin: 0; font-size: 14px; }
+.accent-text { color: var(--accent-orange); }
+.delivery-info p { margin: 5px 0 0; font-size: 12px; color: var(--text-secondary); }
+.change-link { text-decoration: underline; cursor: pointer; color: var(--accent-orange); }
+
+/* --- ADDRESS BOX --- */
+#address-text {
+    margin-left: 10px; /* Tinutulak ang text pakanan palayo sa icon */
+}
+.ph-map-pin-area{
+    font-size: 30px;
+    color: var(--accent-orange);
+}
+.section-title { font-size: 18px; font-weight: bold; margin: 15px 0; }
+.address-box {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    border: 1px solid #444;
+    cursor: pointer;
+}
+
+/* --- ORDER SUMMARY ITEMS --- */
+.order-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    display: flex;
+    margin-bottom: 12px;
+    overflow: hidden;
+    height: 90px;
+    transition: transform 0.2s;
+}
+.item-img { width: 100px; height: 100%; object-fit: cover; }
+.item-details {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.item-header { display: flex; justify-content: space-between; }
+.item-name { font-size: 13px; font-weight: bold; margin: 0; }
+.item-price { font-size: 12px; color: var(--text-secondary); }
+.item-controls { display: flex; align-items: center; gap: 10px; }
+.qty-pill {
+    background: white; color: black;
+    border-radius: 15px;
+    display: flex; align-items: center;
+    padding: 2px 10px; gap: 12px;
+    font-size: 14px; font-weight: bold;
+}
+.qty-btn { 
+    cursor: pointer; 
+    user-select: none; 
+    padding: 0 5px; 
+    
+    /* MGA DAGDAG O BAGONG CODES: */
+    background: none;     /* Tinatanggal ang default gray background ng button */
+    border: none;         /* Tinatanggal ang default border ng button */
+    color: #000000;       /* Dito mo babaguhin ang kulay ng + at -. Ginawa kong orange base sa variable mo */
+    font-size: 16px;      /* Laki ng + at - */
+    font-weight: bold;    /* Para mas madaling makita */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.trash-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Inaayos ang mismong icon sa loob ng button */
+.trash-btn i {
+    font-size: 18px;    /* Palitan ang laki ng icon dito */
+    color: #ff4444;     /* Ginawang pula ang icon para mukhang delete talaga */
+    vertical-align: middle;
+}
+.qty-btn { cursor: pointer; user-select: none; padding: 0 5px; }
+.trash-btn { background: none; border: none; cursor: pointer; font-size: 16px; }
+.change-size-btn {
+    background: #555; color: white;
+    border: none; border-radius: 10px;
+    font-size: 10px; padding: 4px 8px;
+    cursor: pointer;
+}
+
+/* --- TOTALS --- */
+.totals-section { border-top: 1px solid var(--accent-orange); margin-top: 20px; padding-top: 15px; }
+.total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+
+/* --- FOOTER --- */
+/* --- FOOTER FIXED AT THE BOTTOM --- */
+.footer {
+    position: fixed;        /* Pinupuwersa ang footer na dumikit sa screen view */
+    bottom: 0;              /* Ididikit sa pinakailalim ng window */
+    left: 0;                /* Magsisimula sa pinakakaliwa */
+    width: 100%;            /* Sasakupin ang buong lapad ng screen */
+    background: #1c1c1c;    /* Madilim na background para litaw ang text */
+    border-top: 2px solid var(--accent-orange);
+    padding: 20px 0;        
+    z-index: 100;           /* Tinitiyak na laging nasa ibabaw ito ng iba pang scrolled items */
+}
+
+/* --- FOOTER CONTENT CENTERED --- */
+.footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #1c1c1c !important; /* Ginamit ang solid at madilim na kulay mula sa ikalawang class niyo */
+    border-top: 2px solid var(--accent-orange) !important;
+    padding: 20px 0 !important;
+    z-index: 9999 !important; /* Pinakamataas na priority para hindi maapawan kailanman */
+    margin: 0 !important;
+}
+
+.footer-content {
+    max-width: var(--footer-max-width);
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+.grand-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.cart-total-label {
+    color: #9ca3af;
+    font-size: 1.25rem;
+}
+
+.cart-total-price {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.review-btn {
+    background: var(--accent-orange) !important;
+    color: white !important;
+    border: none !important;
+    width: 100% !important;
+    padding: 16px !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.review-btn:active { 
+    filter: brightness(1.2); 
+}
+
+/* Cart page layout classes (HTML has only classes; no Tailwind utility design left) */
+
+.footer {
+  padding: 1.5rem;
+  background: #1c1c1c;
+  border-top: 1px solid #2d2d2d;
+  position: sticky;
+  bottom: 0;
+}
+
+.cart-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.cart-title {
+  flex: 1;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-right: 2.5rem;
+}
+
+.cart-empty-content {
+  text-align: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  color: #6b7280;
+}
+
+.cart-empty-icon {
+  font-size: 3.75rem;
+  opacity: 0.2;
+  margin-bottom: 1rem;
+}
+
+.cart-empty-text {
+  font-size: 1.125rem;
+}
+
+.cart-empty-browse {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #f97316;
+}
+
+.cart-total-label {
+  color: #9ca3af;
+  font-size: 1.25rem;
+}
+
+.cart-total-price {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+

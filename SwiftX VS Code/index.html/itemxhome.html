@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItemX Home | SwiftX Web</title>
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/itemxhome.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+</head>
+<body>
+    <div class="web-wrapper">
+        <header class="web-header">
+            <button class="back-circle" onclick="window.location.href='home.html'"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="header-title">ItemX Home</span>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="hero-title">Padala mo, hatid namin.</h1>
+                <p class="hero-subtitle">Ano'ng ipapadala mo today?</p>
+                
+                <div class="vehicle-selection-container">
+                    <div class="v-card active" data-vehicle="motorcycle" id="motorCard">
+                        <p class="v-type">Motorcycle</p>
+                        <div class="icon">
+                        <i class="ph ph-motorcycle"></i>
+                        </div>
+                        <p class="v-details">0.5 x 0.4 x 0.5 Meter<br>20KG</p>
+                    </div>
+
+                    <div class="v-card disabled" data-vehicle="car" id="carCard">
+                        <p class="v-type">Car (Soon)</p>
+                        <i class="fa-solid fa-car-side coming-soon-icon"></i>
+                        <p class="v-details">Larger Items<br>Up to 200KG</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+    <div class="form-container">
+        <div class="input-group">
+            <label><i class="fa-solid fa-location-dot"></i> Pick-Up</label>
+            <input type="text" id="pickupLink" placeholder="Saan kukunin ang item?" readonly style="cursor: pointer;">
+        </div>
+        
+        <div class="input-group">
+            <label><i class="fa-solid fa-location-dot"></i> Drop-Off</label>
+            <input type="text" id="dropoffLink" placeholder="Saan dadalhin?" readonly style="cursor: pointer;">
+        </div>
+
+        <div class="input-group">
+            <label>Description</label>
+            <textarea id="itemDesc" placeholder="Ano ang iyong ipapadala?"></textarea>
+        </div>
+
+        <button class="btn-proceed" id="proceedBtn">Proceed to Review Address</button>
+    </div>
+</div>
+        </main>
+    </div>
+    <script src="../script.js/itemxhome.js"></script>
+</body>
+</html>

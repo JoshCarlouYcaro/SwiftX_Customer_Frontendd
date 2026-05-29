@@ -1,0 +1,200 @@
+:root {
+    --bg-main: #111111;
+    --bg-card: #1a1a1a;
+    --bg-input: #1a1a1a;
+    --bg-hover: #242424;
+    --primary-orange: #d34502;
+    --primary-orange-glow: rgba(211, 69, 2, 0.2);
+    --text-main: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --input-border: #d34502; /* Orange accent boundary rule mula sa visual file niyo */
+    --radius-card: 12px;
+    --radius-button: 8px;
+    --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.web-password-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ORANGE HEADER PANEL */
+.password-web-header {
+    background-color: var(--primary-orange);
+    padding: 35px 10%;
+    display: flex;
+    align-items: center;
+}
+
+.header-title-zone {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.back-circle-btn {
+    background: rgba(0, 0, 0, 0.15);
+    border: none;
+    color: var(--text-main);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-circle-btn:hover {
+    background: rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.text-group h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.text-group p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+/* FORM LAYOUT SYSTEM */
+.password-web-container {
+    padding: 50px 10%;
+    display: flex;
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.password-form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 35px;
+    width: 100%;
+    max-width: 550px; /* Angkop na sukat para sa desktop form typing structure */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* CUSTOM ACCENT INPUT FIELDS */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background-color: #161616;
+    color: var(--text-main);
+    /* Hardcoded orange boundary mula sa framework requirements ng snapshot mockup */
+    border: 1.5px solid #d34502; 
+    border-radius: var(--radius-button);
+    padding: 14px 16px 14px 45px;
+    font-size: 15px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-wrapper input:focus {
+    box-shadow: 0 0 12px var(--primary-orange-glow);
+    background-color: #1c1c1c;
+}
+
+/* Field Inner Icons */
+.field-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* Forgot Password Text Link Style */
+.forgot-link {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+    align-self: flex-start;
+    margin-top: 4px;
+    transition: var(--transition);
+}
+
+.forgot-link:hover {
+    color: var(--primary-orange);
+}
+
+/* SAVE BUTTON (Kanan ang bagsak) */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.save-web-btn {
+    background-color: var(--text-main);
+    color: #000000;
+    border: none;
+    padding: 12px 35px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-button);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.save-web-btn:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 768px) {
+    .password-web-header, .password-web-container {
+        padding: 24px 20px;
+    }
+    .password-form-card {
+        padding: 24px;
+    }
+    .save-web-btn {
+        width: 100%;
+    }
+}

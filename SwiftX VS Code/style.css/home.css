@@ -1,0 +1,725 @@
+/* ==========================================
+   SwiftX Variables & Base
+   ========================================== */
+:root {
+    --orange: #f26522; /* Updated to match your sidebar orange */
+    --dark-bg: #2b2826;
+    --card-bg: #383431;
+    --border: #4a4541;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    overflow-x: hidden;
+    padding-bottom: 120px;
+}
+
+
+/* ==========================================
+   SwiftX Sidebar Settings - Web Version
+   ========================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    visibility: hidden;
+    overflow: hidden;
+    transition: visibility 0.3s;
+}
+
+.sidebar.active {
+    visibility: visible;
+}
+
+/* Background Overlay */
+.menu-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.sidebar.active .menu-overlay {
+    opacity: 1;
+}
+
+/* Sidebar Content (The Orange Panel) */
+.sidebar-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400px; 
+    max-width: 85%;
+    height: 100vh;
+    background-color: #f26522;
+    color: white;
+    display: flex; 
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box; /* Importante para sa logout position */
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar.active .sidebar-content {
+    transform: translateX(0);
+}
+
+/* Close Button Style */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 10;
+}
+
+/* Profile Section */
+.user-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-shrink: 0;
+}
+
+.profile-pic {
+    width: 70px;
+    height: 70px;
+    background: #d9d9d9;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-info h3 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.user-info span { font-size: 0.9rem; opacity: 0.9; }
+
+/* Menu Navigation area */
+.menu-links { 
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-grow: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.section-label { 
+    font-weight: bold; 
+    margin: 10px 0; 
+    font-size: 1.2rem; 
+}
+
+/* ETO ANG STYLING PARA SA MGA LINKS (Account Info, Security, etc.) */
+.menu-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px; /* Dinagdagan ang padding para magmukhang clickable area */
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.menu-links a:hover {
+    background: rgba(255, 255, 255, 0.15); /* Hover effect para sa lahat ng links */
+    opacity: 1;
+}
+
+/* Specific styling para sa ItemX (yung may background) */
+.menu-item.active {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 15px 0;
+}
+
+/* Logout Section */
+.logout-section {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+}
+
+/* Responsive adjustment for Web */
+@media (min-width: 1024px) {
+    .sidebar-content {
+        width: 30vw;
+        padding: 40px;
+    }
+}
+
+.cart-btn {
+    /* Nanatiling 'invisible' ang background at border */
+    background: none;
+    border: none;
+    padding: 0;
+    outline: none;
+    
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* --- DITO BINAGO --- */
+.cart-btn i {
+    font-size: 36px;    /* Pinalaki natin ang icon */
+    color: #333;        /* Baguhin ang kulay dito kung kailangan */
+}
+
+/* Hover effect */
+.cart-btn:hover {
+    transform: scale(1.05); /* Binawasan ko konti ang paglaki para hindi masyadong exaggerated */
+    opacity: 0.8;
+}
+
+/* ==========================================
+   Main Page Layout (Header & Content)
+   ========================================== */
+.top-header {
+    background: linear-gradient(to top, #d34502, #f15a10);
+    height: 250px;
+    padding: 20px 0px 80px 0px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    margin-bottom: 30px;
+}
+
+.menu {
+    font-size: 60px; /* Hamburger Icon Size */
+    color: rgb(255, 255, 255);
+    cursor: pointer;
+    margin-right: 50px;
+    margin-bottom: 80px;
+}
+
+.hero-text { padding: 0 7%; }
+.hero-text h1 { font-size: 2.5rem; font-weight: 800; padding-top: 70px;}
+.hero-text p { font-size: 35px; opacity: 0.9; color: rgb(0, 0, 0); }
+
+/* Services */
+.content-wrapper {
+    max-width: 1200px;
+    margin: -40px auto 0;
+    padding: 0 20px;
+}
+
+.services-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.service-card {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.service-card.active { border-color: var(--orange); }
+
+.service-card p { 
+    color: var(--orange); 
+    font-weight: 700; 
+    margin-bottom: 10px;
+}
+
+.icon { font-size: 50px; color: var(--orange); }
+.disabled { opacity: 0.4; filter: grayscale(1); }
+
+/* Cart Button */
+.cart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.cart-btn i { font-size: 36px; color: white; }
+/* Container para sa mga cards */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+/* Ang mismong card container */
+.item-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 10px;
+    border: 1px solid var(--border);
+}
+
+/* Ang element na may sliding animation */
+.img-placeholder {
+    width: 100%;
+    height: 180px;
+    /* Kulay ng animation: dark -> light -> dark */
+    background: linear-gradient(90deg, #383431 25%, #4a4541 50%, #383431 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite linear;
+    border-radius: 15px;
+}
+
+/* Logic para sa paggalaw ng background */
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+.help-modal {
+    display: none; /* JavaScript ang magpapalit nito sa 'flex' kapag binuksan */
+    position: fixed;
+    z-index: 10000; /* Sinisiguradong nasa ibabaw ng kahit anong element */
+    
+    /* SIGURADUHING NAKA-ANCHOR SA BUONG VIEWPORT */
+    left: 0;
+    top: 0;
+    width: 100vw;  /* Ginawang 100vw para sakop ang buong lapad ng screen */
+    height: 100vh; /* Ginawang 100vh para sakop ang buong taas ng screen */
+    
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.7); /* Madilim na transparent overlay */
+    backdrop-filter: blur(5px); /* Modern blur effect para sa likod */
+    
+    /* FLEXBOX CENTERING MANAGEMENT */
+    display: flex;           /* HETO ANG DAGDAG */
+    align-items: center;     /* Isesentro pababa/pataas (Vertical Center) */
+    justify-content: center; /* Isesentro pakaliwa/pakanan (Horizontal Center) */
+}
+
+/* Main Card Container ng Help Center */
+.help-modal-content {
+    background-color: var(--bg-card, #242424); /* May solid gray fallback just in case */
+    border: 1px solid var(--border-color);
+    padding: 35px 25px;
+    width: 90%;
+    max-width: 420px; /* Tamang sukat para maging compact */
+    border-radius: var(--radius-card); 
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    animation: helpPopUp 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* MAHALAGA: Pwersahing i-center ang sarili sa loob ng flex container */
+    margin: auto;            /* HETO ANG PINAKAMAHALAGANG DAGDAG */
+}
+
+
+
+/* Smooth pop-up entry animation */
+
+@keyframes helpPopUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.92);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+
+/* Close Button (X) sa itaas ng card */
+
+.help-close-btn {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 20px;
+
+    background: none;
+
+    border: none;
+
+    color: var(--text-secondary);
+
+    font-size: 28px;
+
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+
+    line-height: 1;
+
+}
+
+
+
+.help-close-btn:hover {
+
+    color: var(--error-red); /* Magiging pula (#ff4444) kapag tinatapatan */
+
+}
+
+
+
+/* Header Sections ng Tulong Panel */
+
+.help-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.help-header h2 {
+
+    color: var(--text-main); /* Puting teksto */
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.help-header p {
+
+    color: var(--text-secondary); /* Gray sub-details */
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+}
+
+
+
+/* Layout Wrapper para sa tatlong Channels */
+
+.help-channels-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+
+/* Link Resets para sa Cards */
+
+.help-card-link {
+
+    text-decoration: none;
+
+    color: inherit;
+
+    display: block;
+
+}
+
+
+
+/* Individual Channel Rows (FB, Email, Phone) */
+
+/* 1. Siguraduhing may smooth transition ang card bago i-hover */
+.help-channel-card {
+    background-color: var(--bg-input, #1a1a1a); /* Madilim na input-box bg */
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius-button, 12px); 
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    
+    /* Pinalitan natin ang var(--transition) ng hardcoded value para siguradong gagana agad kahit walang variable */
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+/* 2. Hover effect sa bawat channel rows */
+.help-channel-card:hover {
+    border-color: #d34502 !important; /* Pinwersa nating maging SwiftX Orange ang border outline */
+    background-color: #242424 !important; /* Bahagyang sisindi ang background ng card mo */
+    transform: translateX(6px); /* Mas pinansin nating usog pakanan execution */
+}
+
+/* 3. Pag-ilaw din ng Chevron arrow sa pinakadulong kanan kapag naka-hover ang card */
+.help-channel-card:hover .arrow-icon {
+    color: #d34502 !important; /* Mag-oorange din ang arrow */
+}
+
+
+
+/* Pabilog na lalagyan ng Icon sa kaliwa */
+
+.channel-icon {
+    
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+/* Custom branding identity colors para sa mga Icons */
+
+.fb-card .channel-icon { 
+    background-color: rgba(24, 119, 242, 0.15); 
+    color: #1877f2; 
+}
+.email-card .channel-icon { 
+    background-color: rgba(242, 101, 34, 0.15); 
+    color: var(--primary-orange); 
+}
+.phone-card .channel-icon { 
+    background-color: rgba(0, 255, 0, 0.1); 
+    color: var(--success-green); 
+}
+
+
+
+/* Text alignment sa loob ng bawat card details */
+
+.channel-details {
+
+    flex-grow: 1;
+
+    text-align: left; /* Tiyaking laging nakahanay sa kaliwa kahit may text-center ang header */
+
+}
+
+
+
+.channel-details h3 {
+
+    color: var(--text-main);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin: 0 0 2px 0;
+
+}
+
+
+
+.channel-details p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    margin: 0;
+
+}
+
+
+
+/* Chevron arrow sa pinakadulong kanan */
+
+.arrow-icon {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    transition: var(--transition);
+
+}
+
+
+
+.help-channel-card:hover .arrow-icon {
+
+    color: var(--primary-orange);
+
+}
+/* Kulay at pwesto ng pangunahing background overlay */
+/* Pangunahing overlay background - Buong Screen ang sakop */
+.modal {
+    display: none;        /* Nakatago pa rin sa simula */
+    position: fixed;      /* Naka-lock sa viewport para hindi sumasama sa scroll ng page */
+    z-index: 99999;       /* Pinakamataas na layer para tabunan kahit anong dashboard cards niyo */
+    
+    /* Sinisiguradong buong screen talaga ang target */
+    top: 0;
+    left: 0;
+    width: 100vw;         /* 100% ng kabuuang screen width */
+    height: 100vh;        /* 100% ng kabuuang screen height */
+    
+    background-color: rgba(0, 0, 0, 0.85); /* Madilim na overlay background */
+    backdrop-filter: blur(8px);            /* Modern frosted glass blur effect */
+    
+    /* Flexbox centering layout na nakadepende na ngayon sa buong screen area niyo */
+    align-items: center;      /* Sentrong patayo (Vertical Center sa Screen) */
+    justify-content: center;  /* Sentrong pahiga (Horizontal Center sa Screen) */
+}
+
+/* Ang card content panel sa pinakagitna */
+.modal-content {
+    background-color: #1a1a1a;
+    padding: 35px;
+    border: 1px solid rgba(211, 69, 2, 0.2);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 20px;
+    color: #e0e0e0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    
+    /* Sinisiguradong walang lumang absolute margins na hihila dito paitaas o pa-left side */
+    margin: 0; 
+}
+
+/* Styling para sa Scrollable Text Area sa looban */
+.terms-text-container {
+    max-height: 60vh; /* Nilagyan ng limit ang taas para maging scrollable */
+    overflow-y: auto;
+    padding-right: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+/* Custom Scrollbar para sa malinis na interface */
+.terms-text-container::-webkit-scrollbar {
+    width: 6px;
+}
+.terms-text-container::-webkit-scrollbar-track {
+    background: #111;
+}
+.terms-text-container::-webkit-scrollbar-thumb {
+    background: #d34502; /* SwiftX Orange Accent */
+    border-radius: 10px;
+}
+
+/* Typography Headings Structure */
+.terms-text-container h1 {
+    color: #d34502; /* Orange para sa mga Main Titles */
+    font-size: 1.4rem;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(211, 69, 2, 0.2);
+    padding-bottom: 5px;
+}
+
+.terms-text-container h2 {
+    color: #ff7a3b; /* Medyo mas maliwanag na orange para sa subheadings */
+    font-size: 1.1rem;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.terms-text-container p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #b3b3b3; /* Swabeng kulay para sa mahahabang parapo */
+    margin-bottom: 12px;
+}
+
+/* Ang (X) Close Button sa kanang bahagi sa itaas */
+.close-button-home {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #a0a0a0;
+    font-size: 32px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+.close-button-home:hover {
+    color: #d34502;
+}

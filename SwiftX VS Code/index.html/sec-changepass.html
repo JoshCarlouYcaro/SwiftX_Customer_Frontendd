@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX - Change Password</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="change-password.css">
+</head>
+<body>
+
+    <div class="web-password-wrapper">
+        
+        <header class="password-web-header">
+            <div class="header-title-zone">
+                <button class="back-circle-btn" id="btnClosePassword" title="Back to Security and Privacy">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-group">
+                    <h2>Change Password</h2>
+                    <p>Ensure your account stays secure by using a strong password combination.</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="password-web-container">
+            <form id="changePasswordForm" class="password-form-card">
+                
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="currentPassword" placeholder="Enter current password" required>
+                        <i class="fa-solid fa-lock field-icon"></i>
+                    </div>
+                    <a href="#" class="forgot-link" id="linkForgot">Forgot Password?</a>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="newPassword" placeholder="Enter new password" required>
+                        <i class="fa-solid fa-key field-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                        <i class="fa-solid fa-check-double field-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-web-btn">Save</button>
+                </div>
+
+            </form>
+        </main>
+
+    </div>
+
+    <script src="change-password.js"></script>
+</body>
+</html>

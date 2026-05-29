@@ -1,0 +1,199 @@
+================================================================================
+SWIFTX API VARIABLES REFERENCE
+================================================================================
+Buong listahan ng mga variable names, storage keys, at endpoints na ginagamit sa app.
+Para sa backend team - ikabit dapat ang mga pangalan na ito sa inyong API.
+
+================================================================================
+AUTHENTICATION (LOGIN/REGISTER)
+================================================================================
+
+ENDPOINTS:
+- POST /auth/login      - Login ng user
+- POST /auth/register  - Register ng bagong user (REGSERVICE sa config.js)
+- POST /auth/logout   - Logout ng user
+- POST /auth/refresh  - Refresh JWT token
+
+REQUEST BODY (LOGIN):
+{
+  "username": "string",    -- Username o email ng user
+  "password": "string"    -- Password ng user
+}
+
+RESPONSE (LOGIN SUCCESS):
+{
+  "token": "string",           -- JWT authentication token
+  "refreshToken": "string",   -- Token para sa refresh
+  "user": {
+    "id": "number",
+    "username": "string",
+    "name": "string",
+    "email": "string"
+  }
+}
+
+REQUEST BODY (REGISTER):
+{
+  "username": "string",
+  "password": "string",
+  "name": "string",
+  "email": "string",
+  "phone": "string",
+  "gender": "string",
+  "birthdate": "string"
+}
+
+RESPONSE (REGISTER SUCCESS):
+{
+  "success": "boolean",
+  "message": "string"
+}
+
+================================================================================
+STORAGE KEYS (LOCALSTORAGE)
+================================================================================
+
+Mga key na ginagamit sa localStorage:
+
+- "swx_auth_token"      = JWT token (string)
+- "swx_refresh_token" = Refresh token (string)
+- "swx_user_data"     = User info object (JSON string)
+- "swx_cart_data"     = Cart items (JSON object)
+- "swx_vehicle"      = Selected vehicle type (string)
+- "swx_item_desc"     = Item description (string)
+
+================================================================================
+MENU & RESTAURANTS
+================================================================================
+
+ENDPOINTS:
+- GET  /menu           - Kunin lahat ng menu items
+- GET  /restaurants    - Kunin lahat ng restaurants
+
+RESPONSE (/menu):
+[
+  {
+    "id": 1,
+    "name": "2-pc. Chicken McDo",
+    "price": 191,
+    "category": "Chicken",
+    "image": "url string"
+  },
+  ...
+]
+
+================================================================================
+CART
+================================================================================
+
+ENDPOINTS:
+- GET  /cart          - Kunin cart ng user
+- POST /cart/add     - Idagdag item sa cart
+- PUT  /cart/update -- Update quantity
+- DELETE /cart/remove/:id - Tanggalin item
+
+REQUEST BODY (/cart/add):
+{
+  "itemId": "number",
+  "quantity": "number"
+}
+
+RESPONSE (/cart):
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "string",
+      "price": 191,
+      "quantity": 2,
+      "image": "url"
+    }
+  ],
+  "subtotal": "number",
+  "deliveryFee": "number",
+  "total": "number"
+}
+
+================================================================================
+ORDERS
+================================================================================
+
+ENDPOINTS:
+- POST /orders           - Gumawa ng order
+- GET  /orders          - Listahan ng orders ng user
+- GET  /orders/:id      -DETAILS NG ISANG ORDER
+
+REQUEST BODY (/orders):
+{
+  "items": [
+    {
+      "itemId": "number",
+      "quantity": "number"
+    }
+  ],
+  "deliveryAddress": "string",
+  "paymentMethod": "string",
+  "vehicleType": "string"
+}
+
+================================================================================
+ADDRESS
+================================================================================
+
+ENDPOINTS:
+- GET    /addresses           - Listahan ng addresses
+- POST   /addresses          - Magdagdag ng address
+- PUT    /addresses/:id     - Update address
+- DELETE /addresses/:id    - Delete address
+
+REQUEST BODY (/addresses):
+{
+  "unit": "string",
+  "building": "string",
+  "street": "string",
+  "barangay": "string",
+  "city": "string",
+  "phone": "string",
+  "contactName": "string",
+  "landmark": "string",
+  "isDefault": "boolean"
+}
+
+================================================================================
+PAYMENT
+================================================================================
+
+ENDPOINTS:
+- POST /payments/process   - Process payment
+- GET  /payments/methods  - Available payment methods
+
+================================================================================
+TRACKING
+================================================================================
+
+ENDPOINTS:
+- GET /orders/:id/status     - Get order status
+- GET /orders/:id/driver   - Get driver info
+
+RESPONSE (STATUS):
+{
+  "orderId": "number",
+  "status": "pending|preparing|ontheway|delivered",
+  "estimatedTime": "number",  -- minutes
+  "driver": {
+    "name": "string",
+    "phone": "string",
+    "vehicle": "string"
+  }
+}
+
+================================================================================
+DEMO CREDENTIALS
+================================================================================
+
+Username: admin
+Password: 123
+
+================================================================================
+END OF FILE
+================================================================================

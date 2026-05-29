@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email Address</title>
+    <link rel="stylesheet" href="../style.css/verifyemail.css">
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+</head>
+<body>
+
+    <div class="fullscreen-container">
+        <header class="header">
+            <button class="close-btn" aria-label="Close">&times;</button>
+            <h1>Verify Email Address</h1>
+        </header>
+
+        <main class="form-section">
+            <div class="center-content-wrapper">
+                <h2 class="section-title">Enter Your 6-Digit OTP</h2>
+                
+                <form id="verifyForm">
+                    <div class="input-group">
+                        <label for="otpInput">OTP</label>
+                        <input type="text" id="otpInput" name="otpInput" maxlength="6" pattern="[0-9]*" inputmode="numeric" required>
+                    </div>
+
+                    <div class="helper-row">
+                        <p class="status-msg">A code was sent to kel****@gmail.com</p>
+                        <a href="#" class="resend-link" id="resendBtn">Resend</a>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="next-btn">Save</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="../script.js/verifyemail.js"></script>
+</body>
+</html>

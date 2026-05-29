@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX Web | Set Addresses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css/itemxpickup.css"> </head>
+<body>
+
+    <div class="web-container">
+        
+        <aside class="form-panel">
+            <header class="panel-header">
+                <button id="backBtn" class="back-circle">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 id="panelTitle">Pick-Up</h2>
+            </header>
+
+            <form id="addressForm" class="address-form">
+                
+                <section id="pickupSection">
+                    <div class="search-box-container">
+                        <label><i class="fa-solid fa-map-location-dot"></i> Pin Pick-Up Location</label>
+                        <div class="search-input-wrapper">
+                            <input type="text" id="pickupMap" placeholder="Choose on Map / Enter Address" required>
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Pick-Up Details</div>
+
+                    <div class="input-group">
+                        <label>Floor & Unit Number</label>
+                        <input type="text" id="pickupFloor" placeholder="e.g. Room 302, 3rd Floor" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="pickupPhone" placeholder="e.g. 0917XXXXXXX" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Name</label>
+                        <input type="text" id="pickupName" placeholder="Name of Sender" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Landmark Note:</label>
+                        <textarea id="pickupLandmark" placeholder="Near Petron / Gate color Blue"></textarea>
+                    </div>
+                </section>
+
+                <section id="dropoffSection" style="display: none;">
+                    <div class="search-box-container">
+                        <label><i class="fa-solid fa-map-location-dot"></i> Pin Drop-Off Location</label>
+                        <div class="search-input-wrapper">
+                            <input type="text" id="dropoffMap" placeholder="Saan dadalhin ang item?" required>
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Drop-Off Details</div>
+
+                    <div class="input-group">
+                        <label>Floor & Unit Number</label>
+                        <input type="text" id="dropoffFloor" placeholder="e.g. House No. 12, Barangay Hall" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="dropoffPhone" placeholder="e.g. 0918XXXXXXX" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Name</label>
+                        <input type="text" id="dropoffName" placeholder="Name of Receiver" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Landmark Note:</label>
+                        <textarea id="dropoffLandmark" placeholder="e.g. Color green building, look for guard"></textarea>
+                    </div>
+                </section>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="rememberAddress">
+                    <label for="rememberAddress" class="custom-checkbox">
+                        <span class="checkbox-box"></span>
+                        Remember this Address
+                    </label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-save">Save and Continue</button>
+            </form>
+        </aside>
+
+        <main class="map-panel">
+            <div id="map" class="map-placeholder">
+                <div class="map-mock-ui">
+                    <p><i class="fa-solid fa-location-dot"></i> Map View Active</p>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="../script.js/itemxpickup.js"></script>
+</body>
+</html>

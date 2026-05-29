@@ -1,0 +1,236 @@
+:root {
+    --bg-main: #111111;
+    --bg-card: #1a1a1a;
+    --bg-hover: #242424;
+    --primary-orange: #d34502;
+    --error-red: #dc2626;
+    --error-red-hover: #b91c1c;
+    --text-main: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --radius-card: 12px;
+    --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* MAIN WRAPPER (Full-width view, walang sidebar layouts) */
+.web-security-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ORANGE HEADER PANEL - FULL SCREEN WIDTH */
+.security-web-header {
+    background-color: var(--primary-orange);
+    padding: 35px 10%; /* Naka-align sa gitna ng content body gamit ang percentage padding */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-title-zone {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Ang pabilog na (X) button batay sa screenshot */
+.back-circle-btn {
+    background: rgba(0, 0, 0, 0.15);
+    border: none;
+    color: var(--text-main);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-circle-btn:hover {
+    background: rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.text-group h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.text-group p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+/* Save Changes Button Rules */
+.save-web-btn {
+    background-color: var(--text-main);
+    color: #000000;
+    border: none;
+    padding: 12px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.save-web-btn:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+/* MAIN CONTENT CONTAINER (Sentrong Web Dashboard Grid) */
+.security-web-container {
+    padding: 50px 10%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1200px; /* Nilimitahan para maging maganda ang pagkakahon kahit sa malalaking monitor */
+    width: 100%;
+    margin: 0 auto; /* Awtomatikong pampagitna sa monitor space */
+}
+
+.settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* LARGE WEB CONFIGURATION CARDS */
+.settings-web-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.settings-web-card:hover {
+    border-color: var(--primary-orange);
+    background-color: var(--bg-hover);
+    transform: translateX(6px); /* Usog pakanan micro-interaction response */
+}
+
+.card-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-box {
+    width: 46px;
+    height: 46px;
+    background-color: rgba(211, 69, 2, 0.1);
+    color: var(--primary-orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.card-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.web-arrow {
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.settings-web-card:hover .web-arrow {
+    color: var(--primary-orange);
+}
+
+/* DANGER ACTION CONTAINER */
+.web-danger-zone {
+    margin-top: 15px;
+    background-color: rgba(220, 38, 38, 0.03);
+    border: 1px solid rgba(220, 38, 38, 0.12);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.danger-text h3 {
+    color: #ff4d4d;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.danger-text p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.web-delete-btn {
+    background-color: var(--error-red);
+    color: var(--text-main);
+    border: none;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.web-delete-btn:hover {
+    background-color: var(--error-red-hover);
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE TABLET / MOBILE BACKUP VIEWPORTS */
+@media (max-width: 768px) {
+    .security-web-header, .security-web-container {
+        padding: 24px 20px;
+    }
+    .web-danger-zone {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .web-delete-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

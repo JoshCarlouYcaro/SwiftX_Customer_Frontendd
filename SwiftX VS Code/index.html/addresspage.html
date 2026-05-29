@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Address Form</title>
+<link rel="stylesheet" href="../style.css/mainroot.css">
+<link rel="stylesheet" href="../style.css/addresspage.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<div class="map-header">
+    <div class="map-controls">
+        <button id="back-btn" class="back-circle"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="map-search-btn" id="openMapBtn">
+            Select location on map
+        </button>
+        </div>
+</div>
+
+<div class="form-section">
+    <div class="container">
+        <h2>Enter Address Details</h2>
+        <form id="addressForm">
+            <div class="input-wrapper">
+                <label>Floor / Unit</label>
+                <input type="text" id="floor" required>
+                </div>
+
+            <div class="input-wrapper">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="e.g., 09292096887" required>
+                </div>
+
+            <div class="input-wrapper">
+                <label>Contact Name</label>
+                <input type="text" id="contact" required>
+                </div>
+
+            <div class="input-wrapper">
+                <label>Landmark / Notes</label>
+                <textarea id="landmark" required></textarea>
+                </div>
+
+            <label class="checkbox-container">
+                <input type="checkbox" id="remember" checked>
+                Save this address
+                </label>
+
+            <button type="submit" class="submit-btn">Save Address</button>
+            </form>
+    </div>
+</div>
+
+<script src="../script.js/addresspage.js"></script>
+</body>
+</html>

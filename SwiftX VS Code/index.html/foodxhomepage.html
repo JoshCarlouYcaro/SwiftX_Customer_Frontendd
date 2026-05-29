@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX UI</title>
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/foodxhomepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</head>
+<body>
+
+    <div id="sideMenu" class="sidebar">
+    <div class="menu-overlay" onclick="toggleMenu()"></div>
+    
+    <div class="sidebar-content">
+        <button class="close-btn" onclick="toggleMenu()">&times;</button>
+        
+        <div class="user-profile">
+            <div class="profile-pic"></div>
+            <div class="user-info">
+                <h3>Josh Carlou</h3>
+                <span>Customer</span>
+            </div>
+        </div>
+
+        <nav class="menu-links">
+            <div class="section-label">Home</div>
+            <a href="itemxhome.html" class="menu-item active"><i class="fa-solid fa-box"></i> ItemX</a>
+            <div class="divider"></div>
+            <a href="#">Account Information</a>
+            <a href="#">Security and Privacy</a>
+            <a href="#">Review Address</a>
+            <a href="#">View Order History</a>
+            <div class="divider"></div>
+            <a href="#">Help Center</a>
+            <a href="#">Support & Legal</a>
+        </nav>
+
+        <div class="logout-section">
+            <a href="login.html" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Log Out</span>
+            </a>
+        </div>
+    </div>
+</div>
+    <div class="header-bg"></div>
+
+    <header class="header">
+        <div class="top-bar">
+           <button class="back-circle" onclick="window.location.href='home.html'"><i class="fa-solid fa-arrow-left"></i></button>
+        </button>
+            
+
+            <button class="icon-btn cart-btn" onclick="location.href='foodxcartpage.html'">
+                <i class="ph ph-shopping-cart"></i>
+            </button>
+        </div>
+
+        <div class="search">
+            <input type="text" class="search-input" placeholder="Search for Restaurants">
+        </div>
+
+        <div class="title">
+            <h1 class="main-text">Your cravings, delivered.</h1>
+            <p class="sub-text"><b>Ano’ng nasa menu natin today?</b></p>
+        </div>
+    </header>
+
+    <main class="curve-bg">
+        <div id="app"></div>
+    </main>
+
+    <script src="../script.js/foodxhomepage.js"></script>
+</body>
+</html>

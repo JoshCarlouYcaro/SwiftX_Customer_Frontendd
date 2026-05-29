@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX Web | Review Address & Route</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../style.css/itemxreview.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</head>
+<body>
+
+    <div class="web-container">
+        
+        <aside class="form-panel">
+            <header class="panel-header">
+                <button id="backBtn" class="back-circle">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 id="panelTitle">Review Details</h2>
+            </header>
+
+            <div class="address-form">
+                <div class="form-section-title">Selected Vehicle</div>
+                <div class="vehicle-preview-box">
+                    <i class="ph ph-motorcycle"></i></i>
+                    <div class="vehicle-info">
+                        <h4 id="reviewVehicleType">Motorcycle</h4>
+                        <p id="reviewItemDesc">No description</p>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Route Summary</div>
+                <div class="route-summary-box">
+                    
+                    <div class="route-stop">
+                        <div class="route-icon-indicator">
+                            <i class="fa-solid fa-circle-dot icon-pickup"></i>
+                            <div class="route-line"></div>
+                        </div>
+                        <div class="stop-info">
+                            <div class="stop-title">Pick-Up Address</div>
+                            <div class="stop-address" id="reviewPickupMap">Loading address...</div>
+                            <div class="stop-sub" id="reviewPickupContact">Loading contact...</div>
+                        </div>
+                    </div>
+
+                    <div class="route-stop">
+                        <div class="route-icon-indicator">
+                            <i class="fa-solid fa-location-dot icon-dropoff"></i>
+                        </div>
+                        <div class="stop-info">
+                            <div class="stop-title">Drop-Off Address</div>
+                            <div class="stop-address" id="reviewDropoffMap">Loading address...</div>
+                            <div class="stop-sub" id="reviewDropoffContact">Loading contact...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Base Fare</span>
+                        <span id="baseFarePrice">₱ 49.00</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Distance Fee (Est.)</span>
+                        <span id="distanceFarePrice">₱ 0.00</span>
+                    </div>
+                    <div class="price-total-row">
+                        <span>Total Payment:</span>
+                        <span class="price-red" id="reviewTotalPrice">₱ 49.00</span>
+                    </div>
+                </div>
+
+                <button id="confirmOrderBtn" class="btn-save">Proceed to Checkout</button>
+            </div>
+        </aside>
+
+        <main class="map-panel">
+            <div id="reviewMap"></div>
+        </main>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../script.js/itemxreview.js"></script>
+</body>
+</html>

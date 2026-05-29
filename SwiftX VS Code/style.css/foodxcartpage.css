@@ -1,0 +1,104 @@
+/* --- VARIABLES --- */
+:root {
+    --accent: #d64a00;       /* Primary accent color */
+    --bg: #121212;            /* Page background */
+    --card: #2a2a2a;          /* Card background */
+}
+
+/* --- GLOBAL --- */
+body {
+    background: var(--bg);
+    color: white;
+}
+
+/* --- PAGE STATE --- */
+.cart-empty-state {
+    display: block;
+}
+
+
+/* --- HEADER --- */
+header {
+    background: #252525;               /* Darker than body for separation */
+    border-bottom: 2px solid var(--accent); /* Accent underline */
+}
+.back-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 24px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.back-circle:hover {
+    transform: scale(1.1);
+    background: var(--primary-orange);
+    color: white;
+}
+
+/* --- CART CARD --- */
+.cart-card {
+    background: var(--card);
+    border: 1px solid #333;           /* subtle border */
+    border-radius: 12px;              /* optional for smooth look */
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+/* --- CHECKOUT BUTTON --- */
+.checkout-btn {
+    background: var(--accent);
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.checkout-btn:active {
+    transform: scale(0.98);           /* button press effect */
+}
+
+/* --- QUANTITY PILL --- */
+.qty-pill {
+    background: #e5e7eb;              /* light gray pill */
+    color: black;
+    padding: 5px 10px;
+    border-radius: 999px;             /* round pill shape */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+.price-red{
+    color: #f26522;
+}
+
+.qty-pill button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.qty-pill button:hover {
+    color: var(--accent);
+}
+
+/* Siguraduhin na ang delete button ay hindi natatakpan */
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}

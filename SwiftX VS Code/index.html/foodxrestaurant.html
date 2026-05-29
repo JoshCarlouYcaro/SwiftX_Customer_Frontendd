@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Defines the document type as HTML5 -->
+<html lang="en">
+<!-- Root element, language set to English -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Character encoding set to UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Responsive design for mobile devices -->
+    <title>McDonald's Valencia - Menu</title>
+    <!-- Page title shown in browser tab -->
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="../style.css/foodxrestaurant.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</head>
+<body>
+<!-- Main content -->
+
+    <div class="hero">
+        <!-- Hero image section -->
+        <div class="nav-bar">
+            <!-- Navigation buttons over hero -->
+            <button class="back-circle" onclick="window.location.href='foodxhomepage.html'">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <!-- Back to homepage -->
+            <button class="icon-btn cart-btn" onclick="location.href='foodxcartpage.html'">
+                <i class="ph ph-shopping-cart"></i>
+            </button>
+                <span id="cart-count" class="badge">0</span>
+                <!-- Cart badge -->
+            </button>
+        </div>
+        <img src="https://mcdonalds.com.ph/cms-images/home-hero-desktop/Chicken%20McDo_Desktop.jpg">
+        <!-- Hero image -->
+        <div class="logo-box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg">
+        </div>
+        <!-- McDonald's logo below hero -->
+    </div>
+
+    <div class="store-header">
+        <h1 style="margin:0; font-size: 22px;">McDonald's - Valencia</h1>
+        <!-- Store name -->
+        <p style="color:#888; font-size: 14px; margin:5px 0;">Fast Food • Chicken • Burgers</p>
+        <!-- Store description -->
+    </div>
+
+    <div class="tabs">
+        <!-- Category tabs -->
+        <div class="tab active" onclick="switchTab('Chicken', this)">Chicken</div>
+        <div class="tab" onclick="switchTab('Burgers', this)">Burgers</div>
+        <div class="tab" onclick="switchTab('Desserts', this)">Desserts</div>
+    </div>
+
+    <div class="menu-container" id="menu-list">
+        <!-- Menu items rendered here by JS -->
+    </div>
+
+    <script src="../script.js/foodxrestaurant.js"></script>
+</body>
+</html>

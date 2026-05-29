@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX - Security and Privacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css/security.css">
+</head>
+<body>
+
+    <div class="web-security-wrapper">
+        
+        <header class="security-web-header">
+            <div class="header-title-zone">
+                <button class="back-circle-btn" id="btnCloseSecurity" title="Close and Return to Home">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-group">
+                    <h2>Security and Privacy</h2>
+                    <p>Manage your account protection and data privacy settings</p>
+                </div>
+            </div>
+            <button class="save-web-btn" id="btnSave">Save Changes</button>
+        </header>
+
+        <main class="security-web-container">
+            
+            <div class="settings-grid">
+                <div class="settings-web-card" data-action="email">
+                    <div class="card-left">
+                        <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="card-info">
+                            <h3>Change Email</h3>
+                            <p>Update your primary email address for notifications and recovery.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right web-arrow"></i>
+                </div>
+
+                <div class="settings-web-card" data-action="password">
+                    <div class="card-left">
+                        <div class="icon-box"><i class="fa-solid fa-lock"></i></div>
+                        <div class="card-info">
+                            <h3>Change Password</h3>
+                            <p>Strengthen your account by updating your login password regularly.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right web-arrow"></i>
+                </div>
+
+                <div class="settings-web-card" data-action="phone">
+                    <div class="card-left">
+                        <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div class="card-info">
+                            <h3>Change Phone Number</h3>
+                            <p>Keep your mobile number active for security verifications.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right web-arrow"></i>
+                </div>
+            </div>
+
+            <div class="web-danger-zone">
+                <div class="danger-text">
+                    <h3>Delete This Account</h3>
+                    <p>Once you delete your account, there is no going back. Please be certain.</p>
+                </div>
+                <button class="web-delete-btn" id="btnDeleteAccount">
+                    <i class="fa-solid fa-trash-can"></i> Delete Account
+                </button>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../script.js/security.js"></script>
+</body>
+</html>

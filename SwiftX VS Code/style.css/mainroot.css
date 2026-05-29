@@ -1,0 +1,50 @@
+/* variables.css */
+:root {
+    /* Main Branding Colors */
+    --primary-orange: #f26522;    /* Ang kulay ng SwiftX logo at main buttons */
+    --primary-orange-hover: #d14d14;
+    --primary-orange-light: #e67e22;  /* Light orange para sa hover states */
+    
+    /* Background Colors */
+    --bg-dark: #212121;          /* Pinaka-background ng website */
+    --bg-card: #2c2c2c;          /* Kulay ng mga form containers at cards */
+    --bg-input: #1a1a1a;         /* Madilim na background para sa input boxes */
+    
+    /* Text Colors */
+    --text-main: #ffffff;        /* Puti para sa pamagat at main text */
+    --text-secondary: #888888;   /* Gray para sa placeholder at sub-details */
+    --text-placeholder: #999999; /* Gray para sa placeholder text */
+    
+    /* Border Colors */
+    --border-color: #3d3d3d;     /* Kulay ng borders ng inputs */
+    --border-focus: #d35400;         /* Orange border pag focused */
+    
+    /* Semantic Colors */
+    --success-green: #00ff00;    /* Para sa drop-off indicators */
+    --error-red: #ff4444;         /* Para sa error messages */
+    
+    /* Button Colors - EDIT DITO PARA MAGANDA ANG DESIGN */
+    --btn-primary: #d35400;          /* Main button background */
+    --btn-primary-hover: #e67e22;    /* Button hover state */
+    --btn-primary-active: #bf4600;   /* Button active/pressed state */
+    --btn-text: #ffffff;             /* Button text color */
+    
+    /* Form Input Colors */
+    --input-bg: #1e1e1e;           /* Input background */
+    --input-border: #d35400;        /* Input border color */
+    --input-text: #ffffff;           /* Input text color */
+    
+    /* Card Colors */
+    --card-bg: #2d2d2d;            /* Card background */
+    --card-bg-dark: #2b2826;         /* Alternative card bg */
+    
+    /* Close Button */
+    --close-btn-bg: #cccccc;          /* Close button background */
+
+    /* Layout & Rounding */
+    --radius-container: 32px;    /* Rounded corners ng mga cards */
+    --radius-button: 8px;       /* Rounded corners ng buttons at inputs */
+    --radius-input: 8px;         /* Rounded corners ng inputs */
+    --radius-card: 10px;         /* Rounded corners ng cards */
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}

@@ -1,0 +1,232 @@
+
+        /* General body styles */
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #1a1a1a; 
+            color: white; 
+            padding-bottom: 80px; 
+        }
+
+        /* Hero image section */
+        .hero { 
+            position: relative; 
+            height: 200px; 
+            width: 100%; 
+        }
+        .hero img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-bottom: 2px solid #ffbc0d; 
+        }
+
+        /* Navigation bar over hero */
+        .nav-bar { 
+            position: absolute; 
+            top: 15px; 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 0 15px; 
+            box-sizing: border-box; 
+            z-index: 10; 
+        }
+
+        /* Buttons in nav-bar */
+        .icon-btn { 
+            background: white; 
+            color: black; 
+            width: 38px; 
+            height: 38px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-decoration: none; 
+            border: none; 
+            cursor: pointer; 
+            position: relative; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+        }
+
+        /* Cart badge for quantity */
+        .badge { 
+            position: absolute; 
+            margin-right: 40px;
+            top: -5px; 
+            right: -5px; 
+            background: #ff4400; 
+            color: white; 
+            font-size: 10px; 
+            padding: 2px 6px; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            display: none; 
+        }
+
+        /* Logo below hero */
+        .logo-box { 
+            position: absolute; 
+            bottom: -30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 75px; 
+            height: 75px; 
+            background: white; 
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border: 3px solid #ffbc0d; 
+        }
+        .logo-box img { width: 55px; }
+
+        /* Store header text */
+        .store-header { 
+            text-align: center; 
+            margin-top: 45px; 
+            padding: 10px; 
+        }
+
+        /* Tabs for categories */
+        .tabs { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            border-bottom: 1px solid #333; 
+            margin-top: 10px; 
+        }
+        .tab { 
+            padding: 12px 20px; 
+            color: #888; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .tab.active { 
+            color: white; 
+            border-bottom: 3px solid #ff4400; 
+            font-weight: bold; 
+        }
+
+        /* Menu container */
+        .menu-container { 
+            padding: 20px 15px; 
+            max-width: 500px; 
+            margin: 0 auto; 
+        }
+
+        /* Individual menu items */
+        .menu-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #2c2c2c; 
+            margin-bottom: 12px; 
+            padding: 12px; 
+            border-radius: 15px; 
+        }
+
+        /* Item info layout */
+        .item-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        .item-info img { 
+            width: 65px; 
+            height: 65px; 
+            border-radius: 10px; 
+            object-fit: cover; 
+            background: #3a3a3a; 
+        }
+
+        /* Price styling */
+        .price { 
+            color: #ffbc0d; 
+            font-weight: bold; 
+            font-size: 14px; 
+            margin-top: 4px; 
+        }
+
+        /* Add button */
+        .add-btn { 
+            background: white; 
+            color: black; 
+            border: none; 
+            width: 32px; 
+            height: 32px; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 18px; 
+        }
+
+        /* Quantity pill */
+        .qty-pill { 
+            background: #e5e7eb; 
+            color: black; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 6px 14px; 
+            border-radius: 25px; 
+            font-weight: bold; 
+        }
+        .qty-pill button { 
+            border: none; 
+            background: none; 
+            cursor: pointer; 
+            font-size: 18px; 
+            font-weight: bold; 
+            padding: 0 5px; 
+        }
+.back-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 24px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.back-circle:hover {
+    transform: scale(1.1);
+    background: var(--primary-orange);
+    color: white;
+}
+
+.cart-btn {
+    width: 50px;          /* Parehong sukat sa back-circle */
+    height: 50px;
+    border-radius: 50%;   /* Ginagawang bilog */
+    border: 2px solid #ffffff; /* Dito mo ilalagay ang kulay ng border */
+    background: #ffffff;   /* O kung may kulay ang background mo, ilagay dito */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: none; 
+    margin-right: 20px;    /* Sinisiguradong walang transition effect */
+}
+
+/* Para sa icon sa loob */
+.cart-btn i {
+    font-size: 30px;      /* Laki ng icon */
+    color: #000000;       /* Kulay ng icon */
+}
+
+/* Tatanggalin ang anumang hover effect kung meron man sa general .icon-btn class */
+.cart-btn:hover {
+    background: #ffffff !important; /* Mananatiling as-is ang background */
+    border: 2px solid #ffffff !important; /* Mananatiling as-is ang border */
+    transform: none !important; /* Walang galaw */
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Password</title>
+    <link rel="stylesheet" href="../style.css/postotp.css">
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+</head>
+<body>
+
+    <div class="fullscreen-container">
+        <header class="header">
+            <button class="close-btn" aria-label="Close">&times;</button>
+            <h1>Change Password</h1>
+        </header>
+
+        <main class="form-section">
+            <form id="passwordForm">
+                <div class="input-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Save</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../script.js/postotp.js"></script>
+</body>
+</html>

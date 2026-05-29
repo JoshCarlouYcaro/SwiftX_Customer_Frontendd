@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status | SwiftX</title>
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/itemxorder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <button class="back-circle" onclick="window.location.href='itemxcheckout.html'">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>Order Status</h2>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="column">
+            <div class="card status-banner-card">
+                <div class="status-header-flex">
+                    <div class="brand-logo-wrapper">
+                        <i class="fa-solid fa-motorcycle helmet-logo-icon"></i>
+                    </div>
+                    <span class="status-main-title" id="statusTitle">Finding a Rider...</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" id="mapTitle">Waiting for a Rider</div>
+                
+                <div class="map-frame" id="mapDisplayArea" style="background: #252525; display: flex; align-items: center; justify-content: center; min-height: 250px;">
+                    <img src="../images/waiting.png" id="waitingStateImg" alt="Waiting for Rider" style="max-width: 80%; height: auto; object-fit: contain; display: block;">
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="card address-nodes-card">
+                <div class="node-group">
+                    <label class="node-label">Pick-Up</label>
+                    <div class="mock-address-bar"></div>
+                </div>
+                
+                <div class="node-group">
+                    <label class="node-label">Drop-Off</label>
+                    <div class="mock-address-bar"></div>
+                </div>
+            </div>
+
+            <div class="card rider-profile-card" id="riderProfileCard" style="display: none;">
+    <div class="rider-flex-container">
+        
+        <div class="rider-avatar-circle">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        
+        <div class="rider-meta-details">
+            <div class="rider-name" id="riderName">Josh Carlou Ycaro</div>
+            <div class="rider-phone"><i class="fa-solid fa-phone"></i> +63 912 345 6789</div>
+            <div class="rider-vehicle-row">
+                <span class="rider-plate-badge">PLATE</span>
+                <span class="rider-plate-number" id="riderPlateNumber">MFD-8879</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+        <div class="column">
+            <div class="card receipt-card">
+                <div class="card-title">Order Summary</div>
+                
+                <div class="receipt-items">
+                    <div class="receipt-row subtotal">
+                        <span>Subtotal</span> 
+                        <span class="data-subtotal">₱ 511.00</span>
+                    </div>
+                    <div class="receipt-row subtotal">
+                        <span>Standard Delivery</span> 
+                        <span class="data-delivery">₱ 66.00</span>
+                    </div>
+                    <div class="receipt-row subtotal">
+                        <span>Service Fee</span> 
+                        <span class="data-service">₱ 5.00</span>
+                    </div>
+                </div>
+
+                <div class="receipt-divider"></div>
+
+                <div class="payment-method-row-box">
+                    <span class="payment-label">Payment Method - Cash</span>
+                    <span class="calculated-grand-total" id="statusGrandTotal">₱ 0.00</span>
+                </div>
+
+                <div class="action-footer-cluster">
+                    <button class="action-btn-secondary" id="contactRiderBtn" onclick="contactRiderTrigger()" disabled style="opacity: 0.5; cursor: not-allowed;">
+                        Contact Rider
+                    </button>
+                    
+                    <button class="action-btn-secondary" id="cancelOrderBtn" onclick="cancelOrderTrigger()" style="background-color: #dc2626; margin-bottom: 5px;">
+                        Cancel Order
+                    </button>
+
+                    <button class="order-btn" onclick="returnToHomeTrigger()">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../script.js/itemxorder.js"></script>
+</body>
+</html>

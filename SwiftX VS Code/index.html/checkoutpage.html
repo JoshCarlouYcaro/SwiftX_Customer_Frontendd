@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Defines the document type as HTML5 -->
+<html lang="en">
+<!-- Root element, language set to English -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Character encoding set to UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes page responsive on mobile devices -->
+    <title>Check-Out</title>
+    <!-- Page title shown in browser tab -->
+     <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/checkoutpage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    <!-- Link to custom CSS for checkout page -->
+</head>
+<body>
+<!-- Main content of the page -->
+
+    <div class="header">
+        <button class="back-circle" onclick="window.location.href='foodxcartpage.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        <h2>Check-Out</h2>
+        <!-- Page title in header -->
+    </div>
+
+    <div class="container">
+        <!-- Main container for checkout content -->
+
+        <div class="delivery-card">
+            <!-- Card showing delivery info -->
+            <i class="ph ph-truck"></i>
+            <!-- Delivery icon image -->
+            <div class="delivery-info">
+                <!-- Info about estimated delivery -->
+                <h4>Estimated Delivery Time</h4>
+                <h4 class="accent-text">(15-25 Mins)</h4>
+                <!-- Estimated delivery time highlighted -->
+                <p>Standard Delivery <span class="change-link" id="change-delivery">Change</span></p>
+                <!-- Option to change delivery method -->
+            </div>
+        </div>
+
+        <div class="section-title">Address</div>
+        <!-- Section heading for address -->
+        <div class="address-box" id="address-box">
+            <!-- Box showing delivery address -->
+             <i class="ph ph-map-pin-area"></i>
+            <!-- Pin icon for location -->
+            <span id="address-text">Set your delivery address</span>
+            <!-- Placeholder text until address is set -->
+        </div>
+
+        <div class="section-title">Order Summary</div><br>
+        <!-- Section heading for order summary -->
+        <div class="restaurant-name">Mcdonald's-Valencia</div><br>
+        <!-- Restaurant name -->
+
+        <div id="items-list"></div>
+        <!-- JS will render list of ordered items here -->
+
+        <div class="totals-section">
+            <!-- Section showing subtotal and delivery fee -->
+            <div class="total-row"><span>Subtotal</span> <span id="subtotal-val">₱ 0.00</span></div>
+            <!-- Subtotal row -->
+            <div class="total-row delivery-row"><span>Standard Delivery</span> <span>₱ 39.00</span></div>
+            <!-- Delivery fee row -->
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <!-- Footer section containing total and checkout button -->
+        <div class="footer-content">
+            <div class="grand-total">
+                <!-- Grand total display -->
+                <span>Total</span>
+                <span id="grand-total-val">₱ 0.00</span>
+            </div>
+            <button class="review-btn" id="review-btn">Review Payment and Order</button>
+            <!-- Button to proceed to payment and order review -->
+        </div>
+    </div>
+
+    <script src="../script.js/checkoutpage.js"></script>
+    <!-- Link to custom JS handling checkout page functionality -->
+</body>
+</html>

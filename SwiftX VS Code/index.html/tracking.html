@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftX | Order Status</title>
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/tracking.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</head>
+<body>
+
+<div class="container">
+    <section>
+        <div class="card">
+            <div class="header-section">
+                <div class="logo-box">SX</div>
+                <h2>Order Confirmed!</h2>
+            </div>
+
+            <div class="progress-stepper" id="progressStepper">
+                <div class="node">1</div>
+                <div class="step-line"></div>
+    
+                <div class="node">2</div>
+                <div class="step-line"></div>
+    
+                <div class="node">3</div>
+                <div class="step-line"></div>
+    
+                <div class="node">4</div>
+            </div>
+
+            <div class="tracking-card">
+                <div>
+                    <h3 id="trackingStatus">Waiting for a Rider</h3>
+                    <p id="trackingSubtext">StandardX Delivery</p>
+                </div>
+                
+                <div class="rider-box">
+                    <img src="../images/waiting.png" id="statusImage" class="rider-hero-img" alt="Rider">
+                </div>
+            </div>
+
+            <div class="rider-info-bar" id="riderInfoBar" style="display: none;">
+                <div class="rider-profile-flex">
+                    <div class="rider-avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div class="rider-meta">
+                        <div class="rider-name">Josh Carlou Ycaro</div>
+                        <div class="rider-contact"><i class="ph ph-phone"></i> +63 912 345 6789</div>
+                        <div class="rider-plate"><span class="badge">PLATE</span> MFD-8879</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="location-info" id="locationInfo">
+            <div class="location">
+                <i class="ph ph-map-pin-area"></i> 
+            </div>Don Carlos Poblacion, Bukidnon
+        </div>
+    </section>
+
+    <aside>
+        <div class="card">
+            <div class="order-id-label" id="orderIdLabel">ORDER #123</div>
+            <h3 style="margin-bottom: 20px;">Order Summary</h3>
+            
+            <div class="item-list" id="itemList"></div>
+
+            <hr>
+
+            <div class="fees">
+                <div class="fee-row">
+                    <span>Subtotal</span>
+                    <span id="subtotalDisplay">₱ 0.00</span>
+                </div>
+                <div class="fee-row" style="color: var(--text-secondary)">
+                    <span>StandardX Delivery</span>
+                    <span id="deliveryFee">₱ 69.00</span>
+                </div>
+                <div class="fee-row" style="color: var(--text-secondary)">
+                    <span>Service Fee</span>
+                    <span id="serviceFee">₱ 5.00</span>
+                </div>
+            </div>
+
+            <div class="total-display">
+                <div class="total-label">Payment (Cash)</div>
+                <div class="total-amount" id="totalAmount">₱ 0.00</div>
+            </div>
+
+            <div class="actions">
+                <button id="cancelBtn" class="btn btn-cancel" onclick="cancelOrder()">Cancel Order</button>
+                <button class="btn btn-home" onclick="goHome()">Return to Home Page</button>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script src="../script.js/tracking.js"></script>
+
+</body>
+</html>

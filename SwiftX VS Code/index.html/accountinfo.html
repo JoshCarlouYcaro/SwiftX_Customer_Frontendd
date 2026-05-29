@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Information</title>
+    <link rel="stylesheet" href="../style.css/accountinfo.css">
+</head>
+<body>
+
+    <div class="fullscreen-container">
+        <header class="header">
+            <button class="close-btn" aria-label="Close">&times;</button>
+            <h1>Account Information</h1>
+            
+            <div class="profile-pic-container">
+                <div class="profile-pic" id="profilePic"></div>
+                <label for="fileUpload" class="edit-label">Edit</label>
+                <input type="file" id="fileUpload" accept="image/*" hidden>
+            </div>
+        </header>
+
+        <main class="form-section">
+            <form id="accountForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username">
+                </div>
+
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName">
+                </div>
+
+                <div class="input-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber">
+                </div>
+
+                <div class="input-group email-group">
+                    <label for="emailAddress">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="emailAddress" name="emailAddress">
+                        <button type="button" class="verify-btn" id="verifyBtn">Verify</button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group half">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value=""></option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group half">
+                        <label for="birthdate">Birthdate</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="changepass.html" class="change-password-link" id="changePassword">Change Password</a>
+                    <button type="submit" class="save-btn">Save</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../script.js/accountinfo.js"></script>
+</body>
+</html>

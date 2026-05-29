@@ -1,0 +1,361 @@
+ :root {
+            --bg-deep: #121212;        /* Main page background */
+            --card-bg: #1e1e1e;       /* Card background color */
+            --accent-orange: #d34502; /* Brand primary color */
+            --danger-red: #fd0000;    /* Color for destructive actions (Cancel) */
+            --text-primary: #ffffff;  /* Primary white text */
+            --text-secondary: #b0b0b0;/* Muted gray text */
+            --border: #333333;        /* Divider and border color */
+            --container-max-width: 1600px;
+            --container-max-height: 100vh;
+        }
+
+        /* RESET & BASE STYLES: Removes default browser padding/margins */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* MAIN LAYOUT: Uses CSS Grid for the 2-column desktop view */
+        .container {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr; /* Left side is wider than the summary side */
+            gap: 24px;
+            width: 100%;
+            max-width: var(--container-max-width);
+            max-height: var(--container-max-height);
+        }
+
+        /* CARD COMPONENT: The building block for all sections */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            overflow-y: auto; /* Allows scrolling if the order list is very long */
+        }
+
+        /* LOGO & TITLE: Top left branding */
+        .header-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .logo-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-orange), #ff8f00);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        /* PROGRESS STEPPER: The visual dots tracking order stages */
+        .progress-stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 10px;
+        }
+
+        /* The horizontal line behind the dots */
+        .progress-stepper::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #333;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* Individual stage dots */
+        .node {
+            width: 24px;
+            height: 24px;
+            background: #444;
+            border-radius: 50%;
+            z-index: 2;
+            border: 4px solid var(--card-bg); /* Creates a "cutout" effect over the line */
+        }
+
+        /* Highlighted orange dot for completed stages */
+        .node.completed {
+            background: var(--accent-orange);
+            box-shadow: 0 0 15px var(--accent-orange);
+        }
+
+        /* STATUS BOX: The large "Waiting for Rider" panel */
+        .tracking-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tracking-card h3 { font-size: 1.8rem; margin-bottom: 5px; }
+
+        /* LOCATION TEXT: Footer of the left section */
+        .location-info {
+            margin-top: 30px;
+            padding-left: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* ORDER SUMMARY STYLES: Labels and item spacing */
+        .order-id-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .item-row, .fee-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        .location{
+            font-size: 30px;
+        }
+
+        /* TOTALS SECTION: Large price display at the bottom */
+        .total-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border);
+        }
+
+        .total-amount { font-size: 1.6rem; font-weight: 800; color: var(--accent-orange); }
+
+        /* ACTION BUTTONS: Cancel and Home */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-cancel { background-color: var(--danger-red); color: white; }
+        .btn-home { background-color: var(--accent-orange); color: white; }
+
+        /* HOVER EFFECTS: Visual feedback when user touches buttons */
+        .btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* MOBILE RESPONSIVENESS: Stacks columns on smaller screens */
+        @media (max-width: 950px) {
+            .container { grid-template-columns: 1fr; }
+        }
+   .tracking-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    min-height: 250px; /* Tinitiyak na may sapat na taas ang card */
+    overflow: hidden;
+    position: relative;
+}
+
+.rider-box {
+    /* Ito ang magko-control sa pwesto ng image */
+    flex: 1; 
+    display: flex;
+    justify-content: flex-end; /* Itutulak ang rider sa dulo ng kanan */
+    align-items: flex-end;    /* Ipapatong ang rider sa ilalim */
+    height: 100%;
+}
+
+.rider-hero-img {
+    /* Palakihin ang image dito */
+    height: 200px; /* I-adjust ito (hal. 250px) depende sa taas ng card mo */
+    width: auto;   /* Hayaan ang width na mag-adjust para hindi bansot ang image */
+    
+    /* Siguraduhin na hindi lalampas sa card */
+    max-height: 100%; 
+    
+    /* Animation para mas buhay tignan */
+    transition: transform 0.3s ease;
+}
+
+/* Optional: Kapag tinuro ng mouse, lalaki pa siya lalo */
+.rider-hero-img:hover {
+    transform: scale(1.05);
+}
+/* --- PROGRESS STEPPER CONTAINER --- */
+.progress-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0;
+    padding: 0 10px;
+}
+
+/* --- ANG MGA BILOG (NODES) --- */
+.node {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #3d3d3d; /* Kulay ng patay na bilog */
+    color: #666;        /* Kulay ng numero sa patay na bilog */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.4s ease;
+}
+
+/* --- ANG MGA LINYA --- */
+.step-line {
+    flex: 1;
+    height: 6px;
+    background: #3d3d3d; /* Kulay ng patay na linya */
+    transition: all 0.4s ease;
+}
+
+/* ==========================================
+   MGA CLASS PARA SA UMIILAW / ACTIVE STATES 
+   ========================================== */
+
+/* Umiilaw na Bilog (Active Node) */
+.node.active {
+    background: var(--accent-orange); /* Cyan/Bright Blue base color */
+    color: #000000;      /* Kulay ng numero kapag umiilaw */
+    box-shadow: 0 0 15px var(--accent-orange); /* Glow effect */
+}
+
+/* Umiilaw na Linya (Active Line) */
+.step-line.active {
+    background: var(--accent-orange);
+    box-shadow: 0 0 10px var(--accent-orange); /* Glow effect para sa linya */
+}   
+/* ==========================================
+   RIDER INFORMATION BAR (DYNAMIC PANEL)
+   ========================================== */
+.rider-info-bar {
+    background: #1e1e1e;
+    border: 1px solid rgba(211, 69, 2, 0.3);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    animation: fadeInRider 0.4s ease-in-out forwards;
+}
+
+.rider-profile-flex {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.rider-avatar {
+    width: 55px;
+    height: 55px;
+    background: #252525;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #b0b0b0;
+    border: 1px solid #444;
+}
+
+.rider-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rider-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.rider-contact {
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.rider-contact i {
+    color: #d34502;
+}
+
+.rider-plate {
+    font-size: 13px;
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.rider-plate .badge {
+    background: #d34502;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-right: 5px;
+    letter-spacing: 0.5px;
+}
+
+@keyframes fadeInRider {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

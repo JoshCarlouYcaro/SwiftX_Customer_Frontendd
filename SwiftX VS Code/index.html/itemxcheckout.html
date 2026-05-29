@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Order Summary</title>
+    <link rel="stylesheet" href="../style.css/mainroot.css">
+    <link rel="stylesheet" href="../style.css/itemxcheckout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <button class="back-circle" onclick="window.location.href='itemxreview.html'">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>Payment and Order Summary</h2>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="column">
+            <div class="card">
+                <div class="card-title">
+                    <span>Estimated Delivery</span>
+                    <span class="accent-text">15-25 Mins</span>
+                </div>
+                <div class="map-frame"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Delivery Method</div>
+                <div class="delivery-option active" onclick="selectDelivery(this)">
+                    <div class="radio-circle"></div>
+                    <div class="delivery-text">
+                        <strong>StandardX</strong>
+                        <p>Reliable and consistent delivery window.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="card">
+                <div class="card-title">Payment Method</div>
+                <div class="payment-option active" onclick="selectPayment(this)">
+                    <div class="radio-circle"></div>
+                    <div>
+                        <div class="bold-text">Cash</div>
+                        <div class="sub-text">Pay upon arrival</div>
+                    </div>
+                </div>
+                <div class="payment-option" onclick="selectPayment(this)">
+                    <div class="radio-circle"></div>
+                    <div>
+                        <div class="bold-text">GCash via Rider</div>
+                        <div class="sub-text">Scan QR on delivery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Note to Rider</div>
+                <textarea class="rider-note-area" id="riderNoteInput" rows="3" placeholder="e.g. Please leave at the guard house..."></textarea>
+                <div class="tip-text"><span>ℹ</span> Helpful for finding your location.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Billing Preferences</div>
+                <div class="toggle-box" onclick="toggleSwitch()">
+                    <span>With Physical Receipt</span>
+                    <div class="switch on" id="receiptToggle"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="card receipt-card">
+                <div class="card-title">Final Summary</div>
+                <div class="receipt-items">
+                    <div class="receipt-row subtotal">
+                        <span>Subtotal</span> 
+                        <span class="data-subtotal">₱ 74.00</span>
+                    </div>
+                    <div class="receipt-row subtotal">
+                        <span>Standard Delivery</span> 
+                        <span class="data-delivery">₱ 69.00</span>
+                    </div>
+                    <div class="receipt-row subtotal">
+                        <span>Service Fee</span> 
+                        <span class="data-service">₱ 5.00</span>
+                    </div>
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="final-total">
+                    <div class="total-amount" id="grandTotalDisplay">₱ 0.00</div>
+                    <button class="order-btn" id="placeOrderBtn" onclick="handleOrder()">PLACE ORDER NOW</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../script.js/itemxcheckout.js"></script>
+</body>
+</html>

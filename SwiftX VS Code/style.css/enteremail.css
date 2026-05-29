@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #2b2826;
+    color: white;
+}
+
+.fullscreen-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-dark);
+}
+
+/* Orange Header Style base sa pic niyo */
+.header {
+    background-color: #d64a00; 
+    padding: 50px 40px 60px 40px;
+    position: relative;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-left: 50px;
+}
+
+.close-btn {
+    position: absolute;
+    left: 20px;
+    background: #ffffff33;
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background: #ffffff55;
+}
+
+/* Form Centering Area */
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.center-content-wrapper {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Input field matching nung background mo sa pic */
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background-color: #383431;
+    border: 1px solid #4a4541;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    text-align: left;
+}
+
+.input-group input:focus {
+    border-color: #d64a00;
+}
+
+/* White Button base sa screenshot mo */
+.next-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.next-btn:hover {
+    background-color: #e6e6e6;
+}
